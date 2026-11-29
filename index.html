@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berkay Auto Gallery</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: white;
+        }
+
+        header {
+            background: #111827;
+            padding: 25px 7%;
+            border-bottom: 1px solid #293449;
+        }
+
+        .logo {
+            color: #d6ad60;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero {
+            padding: 65px 7%;
+            background: linear-gradient(110deg, #111827, #263449);
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #aab4c5;
+            font-size: 16px;
+        }
+
+        .gold {
+            color: #d6ad60;
+        }
+
+        .container {
+            padding: 35px 7%;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .top h2 {
+            font-size: 24px;
+        }
+
+        .add {
+            background: #d6ad60;
+            color: #111827;
+            padding: 13px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .table-box {
+            overflow-x: auto;
+            background: #151f30;
+            border: 1px solid #293449;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            background: #202d42;
+            color: #d6ad60;
+            padding: 17px 12px;
+            text-align: center;
+        }
+
+        td {
+            padding: 17px 12px;
+            text-align: center;
+            border-bottom: 1px solid #293449;
+            color: #e5e7eb;
+        }
+
+        tr:hover {
+            background: #1c293d;
+        }
+
+        .car-photo {
+            width: 100px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 7px;
+        }
+
+        .action {
+            display: inline-block;
+            padding: 8px 12px;
+            margin: 3px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .edit {
+            background: #d6ad60;
+            color: #111827;
+        }
+
+        .delete {
+            background: #a83245;
+            color: white;
+        }
+
+        .price {
+            color: #d6ad60;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #778399;
+            border-top: 1px solid #293449;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">BERKAY <span class="gold">AUTO GALLERY</span></div>
+</header>
+
+<section class="hero">
+    <h1>Hayalinizdeki <span class="gold">Araca</span> Hoş Geldiniz</h1>
+    <p>Kaliteli araçlar, güvenilir hizmet ve ayrıcalıklı otomobil deneyimi.</p>
+</section>
+
+<div class="container">
+
+    <div class="top">
+        <h2>Satıştaki Araçlarımız</h2>
+        <a href="/araba-ekle" class="add">+ Yeni Araç Ekle</a>
+    </div>
+
+    <div class="table-box">
+        <table>
+            <thead>
+            <tr>
+                <th>Fotoğraf</th>
+                <th>Marka</th>
+                <th>Model</th>
+                <th>Yıl</th>
+                <th>Fiyat</th>
+                <th>Kilometre</th>
+                <th>Yakıt</th>
+                <th>Vites</th>
+                <th>İşlem</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="araba : ${arabalar}">
+                <td>
+                    <img class="car-photo"
+                         th:if="${araba.fotograf != null}"
+                         th:src="@{/uploads/{dosya}(dosya=${araba.fotograf})}"
+                         alt="Araç fotoğrafı">
+
+                    <img class="car-photo"
+                         th:unless="${araba.fotograf != null}"
+                         src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=300"
+                         alt="Örnek araç fotoğrafı">
+                </td>
+
+                <td th:text="${araba.marka}"></td>
+                <td th:text="${araba.model}"></td>
+                <td th:text="${araba.yil}"></td>
+
+                <td class="price"
+                    th:text="${#numbers.formatDecimal(araba.fiyat, 0, 'POINT', 0, 'COMMA')} + ' TL'"></td>
+
+                <td th:text="${araba.kilometre} + ' km'"></td>
+                <td th:text="${araba.yakit}"></td>
+                <td th:text="${araba.vites}"></td>
+
+                <td>
+                    <a class="action edit"
+                       th:href="@{/araba-duzenle/{id}(id=${araba.id})}">Düzenle</a>
+
+                    <a class="action delete"
+                       th:href="@{/araba-sil/{id}(id=${araba.id})}">Sil</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Berkay Auto Gallery | Tüm Hakları Saklıdır
+</footer>
+
+</body>
+</html>
